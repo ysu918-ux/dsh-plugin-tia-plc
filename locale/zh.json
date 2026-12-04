@@ -1,0 +1,6 @@
+{
+  "meta": {
+    "title": "TIA PLC 技能",
+    "description": "为 DeepSeek Harness 装入 tia-plc 技能：西门子 TIA Portal（博途）PLC 开发与调试——SCL/梯形图编程、运动控制、Openness/MCP 自动化、PLCSIM 下载与诊断。仅 Windows + TIA Portal V20/V21；安装后技能全局可用。"
+  }
+}

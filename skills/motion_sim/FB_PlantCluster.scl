@@ -1,0 +1,87 @@
+﻿
+FUNCTION_BLOCK "FB_PlantCluster"
+{ S7_Optimized_Access := 'TRUE' }
+VERSION : 0.1
+   VAR_INPUT
+      bServoEnable : Bool;
+      bServoReset : Bool;
+      rCmdPos : Real;
+      rVelMax : Real := 100.0;
+      rKp : Real := 5.0;
+      rFErrMax : Real := 10.0;
+      bWire : Bool := TRUE;
+   END_VAR
+   VAR_OUTPUT
+      bReady : Bool;
+      bInPos : Bool;
+      bBusy : Bool;
+      iAlarm : Int;
+      rFErr : Real;
+      rVelCmd : Real;
+      rActPos : Real;
+      rActVel : Real;
+      rTorque : Real;
+      diCount : DInt;
+      bA : Bool;
+      bB : Bool;
+      bZ : Bool;
+      bDir : Bool;
+      bOverSpeed : Bool;
+      bWireFault : Bool;
+      rDtMs : Real;
+   END_VAR
+   VAR
+      Servo : "FB_ServoSim";
+      Plant : "FB_PlantSim";
+      Enc : "FB_EncoderSim";
+      tMem : LReal;
+      rSec : LReal;
+      rDt : Real;
+      bInit : Bool;
+   END_VAR
+BEGIN
+   #rSec := RUNTIME(MEM := #tMem);
+   IF (#rSec < 0.0002) OR (#rSec > 0.05) THEN
+      #rSec := 0.001;
+   END_IF;
+   #rDt := LREAL_TO_REAL(#rSec);
+   #rDtMs := #rDt * 1000.0;
+
+   #Servo(bEnable := #bServoEnable,
+          bReset := #bServoReset,
+          rCmdPos := #rCmdPos,
+          rVelMax := #rVelMax,
+          rKp := #rKp,
+          rFErrMax := #rFErrMax,
+          rActPos := #Plant.rPos,
+          rDt := #rDt);
+
+   #Plant(bRun := #bServoEnable,
+           bReset := #bServoReset,
+          rCmdVel := #Servo.rVelCmd,
+          rLoad := 1.0,
+          rDt := #rDt,
+          rTau := 0.02,
+          rFric := 0.02);
+
+   #Enc(bWire := #bWire,
+        rPos := #Plant.rPos,
+        rDt := #rDt);
+
+   #bReady := #Servo.bReady;
+   #bInPos := #Servo.bInPos;
+   #bBusy := #Servo.bBusy;
+   #iAlarm := #Servo.iAlarm;
+   #rFErr := #Servo.rFErr;
+   #rVelCmd := #Servo.rVelCmd;
+   #rActPos := #Plant.rPos;
+   #rActVel := #Plant.rVel;
+   #rTorque := #Plant.rTorque;
+   #diCount := #Enc.diCount;
+   #bA := #Enc.bA;
+   #bB := #Enc.bB;
+   #bZ := #Enc.bZ;
+   #bDir := #Enc.bDir;
+   #bOverSpeed := #Enc.bOverSpeed;
+   #bWireFault := #Enc.bWireFault;
+END_FUNCTION_BLOCK

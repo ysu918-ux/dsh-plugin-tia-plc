@@ -1,0 +1,12 @@
+﻿
+ORGANIZATION_BLOCK "Main"
+{ S7_Optimized_Access := 'TRUE' }
+VERSION : 0.1
+   VAR_TEMP
+      abTemp : Array[0..19] of Byte;
+   END_VAR
+BEGIN
+   "DB_Cluster"();
+   "DB_Drive"();
+   "DB_Axis"();
+END_ORGANIZATION_BLOCK

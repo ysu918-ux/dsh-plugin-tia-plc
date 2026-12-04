@@ -1,0 +1,4 @@
+﻿
+DATA_BLOCK "DB_Axis" { S7_Optimized_Access := 'TRUE' } "FB_AxisGroupSim"
+BEGIN
+END_DATA_BLOCK

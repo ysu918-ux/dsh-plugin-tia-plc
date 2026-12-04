@@ -1,0 +1,82 @@
+
+FUNCTION_BLOCK "FB_DriveCluster"
+{ S7_Optimized_Access := 'TRUE' }
+VERSION : 0.1
+   VAR_INPUT
+      bVfdRun : Bool;
+      bVfdFwd : Bool;
+      rFreqCmd : Real;
+      bVfdFreeStop : Bool;
+      rVfdLoad : Real := 1.0;
+      bStpEnable : Bool;
+      rStpCmdPos : Real;
+      rStpFreqMax : Real := 20000.0;
+      iSeg : Int := 0;
+      rSeg1 : Real := 10.0;
+      rSeg2 : Real := 30.0;
+      rSeg3 : Real := 50.0;
+      bStpHomeCmd : Bool;
+      bStpHomeSw : Bool;
+      rStpHomeVel : Real := 500.0;
+      bReset : Bool;
+   END_VAR
+   VAR_OUTPUT
+      rFreq : Real;
+      rSpeed : Real;
+      rCurrent : Real;
+      iVfdFault : Int;
+      bAtSpeed : Bool;
+      diStpPos : DInt;
+      rStpPosMM : Real;
+      bStpInPos : Bool;
+      bStpStall : Bool;
+      bStpHoming : Bool;
+      bStpHomed : Bool;
+   END_VAR
+   VAR
+      Vfd : "FB_VFDSim";
+      Stp : "FB_StepperSim";
+      tMem : LReal;
+      rSec : LReal;
+      rDt : Real;
+   END_VAR
+BEGIN
+   #rSec := RUNTIME(MEM := #tMem);
+   IF (#rSec < 0.0002) OR (#rSec > 0.05) THEN
+      #rSec := 0.001;
+   END_IF;
+   #rDt := LREAL_TO_REAL(#rSec);
+
+   #Vfd(bRun := #bVfdRun,
+        bFwd := #bVfdFwd,
+        rFreqCmd := #rFreqCmd,
+        bFreeStop := #bVfdFreeStop,
+        bReset := #bReset,
+        rLoad := #rVfdLoad,
+        iSeg := #iSeg,
+        rSeg1 := #rSeg1,
+        rSeg2 := #rSeg2,
+        rSeg3 := #rSeg3,
+        rDt := #rDt);
+
+   #Stp(bEnable := #bStpEnable,
+        bReset := #bReset,
+        rCmdPos := #rStpCmdPos,
+        rFreqMax := #rStpFreqMax,
+        bHomeCmd := #bStpHomeCmd,
+        bHomeSw := #bStpHomeSw,
+        rHomeVel := #rStpHomeVel,
+        rDt := #rDt);
+
+   #rFreq := #Vfd.rFreq;
+   #rSpeed := #Vfd.rSpeed;
+   #rCurrent := #Vfd.rCurrent;
+   #iVfdFault := #Vfd.iFault;
+   #bAtSpeed := #Vfd.bAtSpeed;
+   #diStpPos := #Stp.diPos;
+   #rStpPosMM := #Stp.rPosMM;
+   #bStpInPos := #Stp.bInPos;
+   #bStpStall := #Stp.bStall;
+   #bStpHoming := #Stp.bHoming;
+   #bStpHomed := #Stp.bHomed;
+END_FUNCTION_BLOCK

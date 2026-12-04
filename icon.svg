@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="128" height="128" viewBox="0 0 128 128">
+  <rect width="128" height="128" rx="18" fill="#0b3d64"/>
+  <rect x="20" y="26" width="88" height="76" rx="8" fill="#f2f6fa"/>
+  <text x="64" y="62" text-anchor="middle" font-family="Arial,sans-serif" font-size="26" font-weight="bold" fill="#0b3d64">PLC</text>
+  <text x="64" y="86" text-anchor="middle" font-family="Arial,sans-serif" font-size="15" fill="#c0392b">TIA</text>
+  <circle cx="34" cy="94" r="4" fill="#27ae60"/>
+  <circle cx="48" cy="94" r="4" fill="#e67e22"/>
+</svg>

@@ -1,0 +1,5 @@
+﻿DATA_BLOCK "DB_Cluster"
+{ S7_Optimized_Access := 'TRUE' }
+"FB_PlantCluster"
+BEGIN
+END_DATA_BLOCK

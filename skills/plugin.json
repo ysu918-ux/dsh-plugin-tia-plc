@@ -1,0 +1,43 @@
+﻿{
+  "name": "tia-portal-assistant",
+  "displayName": "西门子 TIA 博途助手",
+  "displayNameEn": "Siemens TIA Portal Assistant",
+  "version": "1.2.3",
+  "description": "西门子 TIA Portal（博途）PLC 开发与调试助手：工程创建与硬件组态、SCL/梯形图（LAD）编程、运动控制与多轴联动、PLCSIM 仿真下载与在线诊断、Openness/MCP 批量自动化，配套纯本地免付费工具脚本。",
+  "descriptionEn": "A PLC development and debugging assistant for Siemens TIA Portal: project creation, SCL/LAD programming, multi-axis motion control, PLCSIM simulation and diagnostics, and Openness/MCP automation with local no-cost tooling.",
+  "author": "WorkBuddy 用户",
+  "license": "MIT",
+  "keywords": [
+    "siemens",
+    "tia-portal",
+    "plc",
+    "scl",
+    "lad",
+    "openness",
+    "plcsim",
+    "motion-control"
+  ],
+  "skills": [
+    "SKILL.md",
+    "skills/drive-startdrive-v90.md",
+    "skills/dual-axis-motion.md",
+    "skills/lad-scl-coding.md",
+    "skills/openness-mcp-vci.md"
+  ],
+  "entry": "SKILL.md",
+  "requirements": "requirements.txt",
+  "platforms": [
+    "win32"
+  ],
+  "tiaVersions": [
+    "V20",
+    "V21"
+  ],
+  "clients": [
+    "WorkBuddy",
+    "CodeBuddy",
+    "Claude Code",
+    "Cursor",
+    "GitHub Copilot CLI"
+  ]
+}

@@ -1,0 +1,457 @@
+﻿{
+    S7_Optimized := "TRUE";
+    S7_PreferredLanguage := "LAD";
+    S7_Version := "0.1"
+}
+ORGANIZATION_BLOCK "Main"
+    { S7_Language := "LAD" }
+    NETWORK
+        RUNG wire#powerrail
+            Contact( "FirstScan" )
+            S_Coil( "回原命令" )
+        END_RUNG
+        RUNG wire#powerrail
+            Contact( "X轴回原完成" )
+            Contact( "Y轴回原完成" )
+            R_Coil( "回原命令" )
+            S_Coil( "双轴回原就绪" )
+        END_RUNG
+    END_NETWORK
+    { S7_Language := "LAD" }
+    NETWORK
+        RUNG wire#powerrail
+            "X轴"(
+                启动轴 := "轴_1",
+                速度轴 := "轴_1",
+                定位轴 := "轴_1",
+                回原指令 := "回原命令",
+                绝对定位 := "绝对定位",
+                相对定位 :=  ,
+                点动前进 :=  ,
+                点动后退 :=  ,
+                恒定运行 :=  ,
+                暂停指令 :=  ,
+                复位指令 :=  ,
+                移动目标 := "X轴移动目标",
+                移动速度 := "X轴移动速度",
+                启动轴完成位 =>  ,
+                回原完成位 => "X轴回原完成",
+                绝对完成位 => "X轴绝对完成位",
+                相对完成位 =>  ,
+                错误代码 =>  ,
+                当前位置 =>  ,
+                当前速度 =>  
+            )
+            "Y轴"(
+                启动轴 := "轴_2",
+                速度轴 := "轴_2",
+                定位轴 := "轴_2",
+                回原指令 := "回原命令",
+                绝对定位 := "绝对定位",
+                相对定位 :=  ,
+                点动前进 :=  ,
+                点动后退 :=  ,
+                恒定运行 :=  ,
+                暂停指令 :=  ,
+                复位指令 :=  ,
+                移动目标 := "Y轴移动目标",
+                移动速度 := "Y轴移动速度",
+                启动轴完成位 =>  ,
+                回原完成位 => "Y轴回原完成",
+                绝对完成位 => "Y轴绝对完成位",
+                相对完成位 =>  ,
+                错误代码 =>  ,
+                当前位置 =>  ,
+                当前速度 =>  
+            )
+        END_RUNG
+    END_NETWORK
+    { S7_Language := "LAD" }
+    NETWORK
+        RUNG wire#powerrail
+            Contact( "启动按钮" )
+            Contact( "双轴回原就绪" )
+            { S7_Templates := "SrcType := SInt" }
+            EQ_Contact(
+                in1 := "步骤",
+                in2 := 0
+            )
+            wire#w1
+            R_Coil( "双轴回原就绪" )
+        END_RUNG
+        RUNG wire#w1
+            
+            Move(
+                in := 10.0,
+                out1 => "X轴移动速度"
+            )
+        END_RUNG
+        RUNG wire#w1
+            
+            Move(
+                in := 10.0,
+                out1 => "Y轴移动速度"
+            )
+        END_RUNG
+        RUNG wire#w1
+            
+            Move(
+                in := 1,
+                out1 => "步骤"
+            )
+        END_RUNG
+    END_NETWORK
+    { S7_Language := "LAD" }
+    NETWORK
+        RUNG wire#powerrail
+            { S7_Templates := "SrcType := SInt" }
+            EQ_Contact(
+                in1 := "步骤",
+                in2 := 1
+            )
+            
+            Move(
+                in := 10.0,
+                out1 => "X轴移动目标"
+            )
+            
+            Move(
+                in := 10.0,
+                out1 => "Y轴移动目标"
+            )
+            S_Coil( "绝对定位" )
+        END_RUNG
+        RUNG wire#powerrail
+            { S7_Templates := "SrcType := SInt" }
+            EQ_Contact(
+                in1 := "步骤",
+                in2 := 2
+            )
+            
+            Move(
+                in := 30.0,
+                out1 => "X轴移动目标"
+            )
+            
+            Move(
+                in := 30.0,
+                out1 => "Y轴移动目标"
+            )
+            S_Coil( "绝对定位" )
+        END_RUNG
+        RUNG wire#powerrail
+            { S7_Templates := "SrcType := SInt" }
+            EQ_Contact(
+                in1 := "步骤",
+                in2 := 3
+            )
+            
+            Move(
+                in := 10.0,
+                out1 => "X轴移动目标"
+            )
+            
+            Move(
+                in := 10.0,
+                out1 => "Y轴移动目标"
+            )
+            S_Coil( "绝对定位" )
+        END_RUNG
+        RUNG wire#powerrail
+            { S7_Templates := "SrcType := SInt" }
+            EQ_Contact(
+                in1 := "步骤",
+                in2 := 4
+            )
+            
+            Move(
+                in := -20.0,
+                out1 => "X轴移动目标"
+            )
+            
+            Move(
+                in := 25.0,
+                out1 => "Y轴移动目标"
+            )
+            S_Coil( "绝对定位" )
+        END_RUNG
+        RUNG wire#powerrail
+            { S7_Templates := "SrcType := SInt" }
+            EQ_Contact(
+                in1 := "步骤",
+                in2 := 5
+            )
+            
+            Move(
+                in := 10.0,
+                out1 => "X轴移动目标"
+            )
+            
+            Move(
+                in := 10.0,
+                out1 => "Y轴移动目标"
+            )
+            S_Coil( "绝对定位" )
+        END_RUNG
+        RUNG wire#powerrail
+            { S7_Templates := "SrcType := SInt" }
+            EQ_Contact(
+                in1 := "步骤",
+                in2 := 6
+            )
+            
+            Move(
+                in := -15.0,
+                out1 => "X轴移动目标"
+            )
+            
+            Move(
+                in := -20.0,
+                out1 => "Y轴移动目标"
+            )
+            S_Coil( "绝对定位" )
+        END_RUNG
+        RUNG wire#powerrail
+            { S7_Templates := "SrcType := SInt" }
+            EQ_Contact(
+                in1 := "步骤",
+                in2 := 7
+            )
+            
+            Move(
+                in := 10.0,
+                out1 => "X轴移动目标"
+            )
+            
+            Move(
+                in := 10.0,
+                out1 => "Y轴移动目标"
+            )
+            S_Coil( "绝对定位" )
+        END_RUNG
+        RUNG wire#powerrail
+            { S7_Templates := "SrcType := SInt" }
+            EQ_Contact(
+                in1 := "步骤",
+                in2 := 8
+            )
+            
+            Move(
+                in := 15.0,
+                out1 => "X轴移动目标"
+            )
+            
+            Move(
+                in := -10.0,
+                out1 => "Y轴移动目标"
+            )
+            S_Coil( "绝对定位" )
+        END_RUNG
+        RUNG wire#powerrail
+            { S7_Templates := "SrcType := SInt" }
+            EQ_Contact(
+                in1 := "步骤",
+                in2 := 9
+            )
+            
+            Move(
+                in := 10.0,
+                out1 => "X轴移动目标"
+            )
+            
+            Move(
+                in := 10.0,
+                out1 => "Y轴移动目标"
+            )
+            S_Coil( "绝对定位" )
+        END_RUNG
+        RUNG wire#powerrail
+            { S7_Templates := "SrcType := SInt" }
+            EQ_Contact(
+                in1 := "步骤",
+                in2 := 10
+            )
+            
+            Move(
+                in := -30.0,
+                out1 => "X轴移动目标"
+            )
+            
+            Move(
+                in := -30.0,
+                out1 => "Y轴移动目标"
+            )
+            S_Coil( "绝对定位" )
+        END_RUNG
+        RUNG wire#powerrail
+            { S7_Templates := "SrcType := SInt" }
+            EQ_Contact(
+                in1 := "步骤",
+                in2 := 11
+            )
+            
+            Move(
+                in := 10.0,
+                out1 => "X轴移动目标"
+            )
+            
+            Move(
+                in := 10.0,
+                out1 => "Y轴移动目标"
+            )
+            S_Coil( "绝对定位" )
+        END_RUNG
+    END_NETWORK
+    { S7_Language := "LAD" }
+    NETWORK
+        RUNG wire#powerrail
+            "定时五秒DB"(
+                IN := "X轴绝对完成位",
+                Q => "到位定时输出"
+            )
+        END_RUNG
+    END_NETWORK
+    { S7_Language := "LAD" }
+    NETWORK
+        RUNG wire#powerrail
+            Contact( "X轴绝对完成位" )
+            Contact( "Y轴绝对完成位" )
+            { S7_Templates := "SrcType := SInt" }
+            EQ_Contact(
+                in1 := "步骤",
+                in2 := 1
+            )
+            S_Coil( "抓料阀" )
+        END_RUNG
+        RUNG wire#powerrail
+            Contact( "X轴绝对完成位" )
+            Contact( "Y轴绝对完成位" )
+            { S7_Templates := "SrcType := SInt" }
+            EQ_Contact(
+                in1 := "步骤",
+                in2 := 3
+            )
+            S_Coil( "抓料阀" )
+        END_RUNG
+        RUNG wire#powerrail
+            Contact( "X轴绝对完成位" )
+            Contact( "Y轴绝对完成位" )
+            { S7_Templates := "SrcType := SInt" }
+            EQ_Contact(
+                in1 := "步骤",
+                in2 := 5
+            )
+            S_Coil( "抓料阀" )
+        END_RUNG
+        RUNG wire#powerrail
+            Contact( "X轴绝对完成位" )
+            Contact( "Y轴绝对完成位" )
+            { S7_Templates := "SrcType := SInt" }
+            EQ_Contact(
+                in1 := "步骤",
+                in2 := 7
+            )
+            S_Coil( "抓料阀" )
+        END_RUNG
+        RUNG wire#powerrail
+            Contact( "X轴绝对完成位" )
+            Contact( "Y轴绝对完成位" )
+            { S7_Templates := "SrcType := SInt" }
+            EQ_Contact(
+                in1 := "步骤",
+                in2 := 9
+            )
+            S_Coil( "抓料阀" )
+        END_RUNG
+        RUNG wire#powerrail
+            Contact( "X轴绝对完成位" )
+            Contact( "Y轴绝对完成位" )
+            { S7_Templates := "SrcType := SInt" }
+            EQ_Contact(
+                in1 := "步骤",
+                in2 := 2
+            )
+            R_Coil( "抓料阀" )
+        END_RUNG
+        RUNG wire#powerrail
+            Contact( "X轴绝对完成位" )
+            Contact( "Y轴绝对完成位" )
+            { S7_Templates := "SrcType := SInt" }
+            EQ_Contact(
+                in1 := "步骤",
+                in2 := 4
+            )
+            R_Coil( "抓料阀" )
+        END_RUNG
+        RUNG wire#powerrail
+            Contact( "X轴绝对完成位" )
+            Contact( "Y轴绝对完成位" )
+            { S7_Templates := "SrcType := SInt" }
+            EQ_Contact(
+                in1 := "步骤",
+                in2 := 6
+            )
+            R_Coil( "抓料阀" )
+        END_RUNG
+        RUNG wire#powerrail
+            Contact( "X轴绝对完成位" )
+            Contact( "Y轴绝对完成位" )
+            { S7_Templates := "SrcType := SInt" }
+            EQ_Contact(
+                in1 := "步骤",
+                in2 := 8
+            )
+            R_Coil( "抓料阀" )
+        END_RUNG
+        RUNG wire#powerrail
+            Contact( "X轴绝对完成位" )
+            Contact( "Y轴绝对完成位" )
+            { S7_Templates := "SrcType := SInt" }
+            EQ_Contact(
+                in1 := "步骤",
+                in2 := 10
+            )
+            R_Coil( "抓料阀" )
+        END_RUNG
+        RUNG wire#powerrail
+            Contact( "X轴绝对完成位" )
+            Contact( "Y轴绝对完成位" )
+            { S7_Templates := "SrcType := SInt" }
+            EQ_Contact(
+                in1 := "步骤",
+                in2 := 11
+            )
+            R_Coil( "抓料阀" )
+        END_RUNG
+    END_NETWORK
+    { S7_Language := "LAD" }
+    NETWORK
+        RUNG wire#powerrail
+            Contact( "到位定时输出" )
+            {
+                S7_Templates := "DestType := SInt"
+            }
+            Inc( "步骤" )
+            R_Coil( "绝对定位" )
+        END_RUNG
+        RUNG wire#powerrail
+            Contact( "到位定时输出" )
+            { S7_Templates := "SrcType := SInt" }
+            EQ_Contact(
+                in1 := "步骤",
+                in2 := 12
+            )
+            
+            Move(
+                in := 0,
+                out1 => "步骤"
+            )
+            S_Coil( "双轴回原就绪" )
+        END_RUNG
+    END_NETWORK
+    { S7_Language := "LAD" }
+    NETWORK
+        RUNG wire#powerrail
+        END_RUNG
+    END_NETWORK
+END_ORGANIZATION_BLOCK

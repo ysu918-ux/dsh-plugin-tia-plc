@@ -1,0 +1,35 @@
+{
+  "id": "lad_blueprints",
+  "name": "LAD 蓝图库与金标准一致性（防止文档与实测源码脱节）",
+  "note": "此用例不依赖 s7dcl 夹具，校验 references/lad-blueprints.md 是否仍含金标准的关键结构锚点",
+  "assertions": [
+    {
+      "id": "bp_homing",
+      "why": "蓝图库必须含上电回原结构",
+      "type": "file_contains",
+      "file": "../references/lad-blueprints.md",
+      "patterns": ["Contact\\( \"FirstScan\" \\)", "S_Coil\\( \"双轴回原就绪\" \\)"]
+    },
+    {
+      "id": "bp_two_axis",
+      "why": "蓝图库必须含两个独立轴库调用",
+      "type": "file_contains",
+      "file": "../references/lad-blueprints.md",
+      "patterns": ["\"X轴\"\\(", "\"Y轴\"\\("]
+    },
+    {
+      "id": "bp_timer_and_step",
+      "why": "蓝图库必须含定时封装、换步复位、循环归零",
+      "type": "file_contains",
+      "file": "../references/lad-blueprints.md",
+      "patterns": ["\"定时五秒DB\"\\(", "Inc\\( \"步骤\" \\)", "R_Coil\\( \"绝对定位\" \\)", "in2 := 12"]
+    },
+    {
+      "id": "bp_grip",
+      "why": "蓝图库必须含抓料阀置/复位",
+      "type": "file_contains",
+      "file": "../references/lad-blueprints.md",
+      "patterns": ["S_Coil\\( \"抓料阀\" \\)", "R_Coil\\( \"抓料阀\" \\)"]
+    }
+  ]
+}

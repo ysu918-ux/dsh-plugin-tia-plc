@@ -1,0 +1,39 @@
+﻿FUNCTION_BLOCK "FB_Bad" { S7_Optimized_Access := 'TRUE' }
+   VAR_INPUT
+      bStart : Bool;
+      bStop : Bool;
+      bReset : Bool;
+      bModeAuto : Bool;
+      bEMG : Bool;
+      bFwd : Bool;
+      bRev : Bool;
+      bFirstScan : Bool;
+   END_VAR
+   VAR_OUTPUT
+      bMotorFwd : Bool;
+      bMotorRev : Bool;
+      iAlarm : Int;
+   END_VAR
+   VAR
+      tonDelay : TON_TIME;
+   END_VAR
+BEGIN
+   // 故意写坏，用来验证审查脚本能不能抓到
+   IF #bStart AND #bEMG THEN
+      #bMotorFwd := TRUE;            // A1 急停没取反
+   END_IF;
+   IF #bRev THEN
+      #bMotorRev := TRUE;            // A2 反转没有正转常闭互锁
+   END_IF;
+   IF #bReset AND #bStart THEN
+      #bMotorFwd := TRUE;            // A3 复位附带启动
+   END_IF;
+   IF #bModeAuto THEN
+      #iAlarm := 7;                  // A5 模式切换不清输出
+   END_IF;
+   IF #bFirstScan AND #bStart THEN
+      #bMotorFwd := TRUE;            // A4 上电自启动
+   END_IF;
+   #tonDelay(IN := #bStart, PT := T#1S);
+   #tonDelay(IN := #bRev, PT := T#2S);   // B2 同一个定时器被驱动两次
+END_FUNCTION_BLOCK

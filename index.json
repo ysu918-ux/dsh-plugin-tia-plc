@@ -1,0 +1,23 @@
+{
+  "format": 1,
+  "title": { "en": "TIA PLC skill index", "zh": "TIA PLC 技能索引" },
+  "description": { "en": "Community index for the dsh-plugin-tia-plc bundle.", "zh": "dsh-plugin-tia-plc 组合包的社区索引。" },
+  "plugins": [
+    {
+      "name": "dsh-plugin-tia-plc",
+      "title": "TIA PLC skill",
+      "description": "Siemens TIA Portal PLC development and debugging skill: SCL/LAD, motion control, Openness/MCP, PLCSIM. Windows + TIA V20/V21.",
+      "icon": "icons/dsh-plugin-tia-plc.svg",
+      "author": "Community contributor",
+      "repository": { "url": "https://github.com/ysu918-ux/dsh-plugin-tia-plc" },
+      "versions": [
+        {
+          "version": "1.2.3",
+          "publishTimestamp": 1796342400,
+          "source": { "type": "npm" },
+          "engines": { "dsh": ">=0.2.0" }
+        }
+      ]
+    }
+  ]
+}

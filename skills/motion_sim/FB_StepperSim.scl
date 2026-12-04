@@ -1,0 +1,100 @@
+﻿
+FUNCTION_BLOCK "FB_StepperSim"
+{ S7_Optimized_Access := 'TRUE' }
+VERSION : 0.1
+   VAR_INPUT
+      bEnable : Bool;
+      bReset : Bool;
+      rCmdPos : Real;
+      rFreqMax : Real := 20000.0;
+      rAccelMax : Real := 100000.0;
+      rStallWin : Real := 5000.0;
+      bHomeCmd : Bool;
+      bHomeSw : Bool;
+      rHomeVel : Real := 500.0;
+      rDt : Real := 0.01;
+   END_VAR
+   VAR_OUTPUT
+      diPos : DInt;
+      rFreq : Real;
+      rPosMM : Real;
+      bInPos : Bool;
+      bStall : Bool;
+      iFault : Int;
+      bHoming : Bool;
+      bHomed : Bool;
+   END_VAR
+   VAR
+      rPos : Real;
+      rVel : Real;
+      rVelT : Real;
+      rAccStep : Real;
+      tStall : Real;
+   END_VAR
+BEGIN
+   IF #bReset THEN
+      #iFault := 0;
+      #bStall := FALSE;
+      #rPos := 0.0;
+      #rVel := 0.0;
+      #tStall := 0.0;
+      #bHomed := FALSE;
+      #bHoming := FALSE;
+   END_IF;
+
+   IF #bHomeCmd AND (NOT #bHomed) AND (#iFault = 0) THEN
+      // 回零：负向慢速走到原点开关，开关到位即把位置清零
+      #bHoming := TRUE;
+      IF #bHomeSw THEN
+         #rPos := 0.0;
+         #rVel := 0.0;
+         #rFreq := 0.0;
+         #bHomed := TRUE;
+         #bHoming := FALSE;
+         #bStall := FALSE;
+         #tStall := 0.0;
+      ELSE
+         #rVel := -#rHomeVel;
+         #rPos := #rPos + #rVel * #rDt;
+         #rFreq := #rVel;
+      END_IF;
+   ELSIF #bEnable AND (#iFault = 0) THEN
+      #rVelT := 20.0 * (#rCmdPos - #rPos);
+      IF #rVelT > #rFreqMax THEN
+         #rVelT := #rFreqMax;
+      END_IF;
+      IF #rVelT < (-#rFreqMax) THEN
+         #rVelT := -#rFreqMax;
+      END_IF;
+      #rAccStep := #rAccelMax * #rDt;
+      IF (#rVelT - #rVel) > #rAccStep THEN
+         #rVel := #rVel + #rAccStep;
+      ELSIF (#rVel - #rVelT) > #rAccStep THEN
+         #rVel := #rVel - #rAccStep;
+      ELSE
+         #rVel := #rVelT;
+      END_IF;
+      #rPos := #rPos + #rVel * #rDt;
+      #rFreq := #rVel;
+
+      // 步数落后太多并持续 0.5 s -> 判定丢步
+      IF ABS(#rCmdPos - #rPos) > #rStallWin THEN
+         #tStall := #tStall + #rDt;
+         IF #tStall > 0.5 THEN
+            #bStall := TRUE;
+            #iFault := 1;
+            #rFreq := 0.0;
+            #rVel := 0.0;
+         END_IF;
+      ELSE
+         #tStall := 0.0;
+      END_IF;
+   ELSE
+      #rFreq := 0.0;
+      #rVel := 0.0;
+   END_IF;
+
+   #diPos := REAL_TO_DINT(#rPos);
+   #rPosMM := #rPos * 0.001;
+   #bInPos := (NOT #bHoming) AND (ABS(#rCmdPos - #rPos) <= 1.0) AND (#iFault = 0);
+END_FUNCTION_BLOCK

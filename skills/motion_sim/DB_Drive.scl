@@ -1,0 +1,4 @@
+﻿
+DATA_BLOCK "DB_Drive" { S7_Optimized_Access := 'TRUE' } "FB_DriveCluster"
+BEGIN
+END_DATA_BLOCK

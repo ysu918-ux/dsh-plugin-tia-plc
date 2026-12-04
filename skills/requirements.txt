@@ -1,0 +1,4 @@
+# tia-portal-assistant 第三方 Python 依赖
+# 标准库无需列出；Siemens.Engineering / clr / System 为 TIA Portal 自带 .NET 程序集，由 load_openness() 动态加载，非 pip 包。
+Pillow>=10.0        # scripts/lad_render.py 出图（Image/ImageDraw/ImageFont）
+PyYAML>=6.0         # scripts/package_check.py 解析 SKILL.md frontmatter

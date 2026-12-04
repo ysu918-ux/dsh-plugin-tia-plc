@@ -1,0 +1,103 @@
+{
+  "id": "dual_axis_handling",
+  "name": "双轴搬运·LAD 主控（上电回原 + 两轴独立库 + 11 步目标 + 5 秒定时 + 抓放料）",
+  "fixture": "dual_axis_main.s7dcl",
+  "source": "dual_axis_main.s7dcl（博途编译 0 错 0 警后导出的真实源码；原工程 work/tia/双轴搬运/lad2_verify/Main.s7dcl）",
+  "assertions": [
+    {
+      "id": "arch_two_independent_axis_libs",
+      "why": "用户铁律：必须调用两个独立轴库，不是一个库管两轴",
+      "type": "count_min",
+      "pattern": "\"X轴\"\\s*\\(",
+      "value": 1
+    },
+    {
+      "id": "arch_two_independent_axis_libs_y",
+      "why": "同上，Y 轴库必须独立出现",
+      "type": "count_min",
+      "pattern": "\"Y轴\"\\s*\\(",
+      "value": 1
+    },
+    {
+      "id": "speed_is_variable_not_constant",
+      "why": "用户铁律：速度必须是变量，不能写成常量",
+      "type": "count_min",
+      "pattern": "移动速度\\s*:=\\s*\"[^\"]+速度\"",
+      "value": 2
+    },
+    {
+      "id": "both_axes_share_positioning_bit",
+      "why": "用户铁律：两轴同时到达，共用同一个绝对定位位",
+      "type": "count_min",
+      "pattern": "绝对定位\\s*:=\\s*\"绝对定位\"",
+      "value": 2
+    },
+    {
+      "id": "homing_on_first_scan",
+      "why": "上电回原由 FirstScan 触发",
+      "type": "count_min",
+      "pattern": "Contact\\(\\s*\"FirstScan\"\\s*\\)",
+      "value": 1
+    },
+    {
+      "id": "homing_ready_handshake",
+      "why": "两轴回原完成置就绪，构成握手",
+      "type": "all_present",
+      "patterns": ["\"X轴回原完成\"", "\"Y轴回原完成\"", "\"双轴回原就绪\""]
+    },
+    {
+      "id": "start_button_i0_6",
+      "why": "用户要求启动按钮为 I0.6（符号需在变量表核对，此处断言符号存在）",
+      "type": "count_min",
+      "pattern": "Contact\\(\\s*\"启动按钮\"\\s*\\)",
+      "value": 1
+    },
+    {
+      "id": "eleven_step_targets",
+      "why": "11 步目标点：步骤 1..11 各一次 EQ_Contact 送目标",
+      "type": "step_sequence",
+      "first": 1,
+      "last": 11
+    },
+    {
+      "id": "timer_5s_fb_call",
+      "why": "5 秒定时封装为独立 FB，主程序以 LAD 调用框调用实例 DB",
+      "type": "count_min",
+      "pattern": "\"定时五秒DB\"\\s*\\(",
+      "value": 1
+    },
+    {
+      "id": "grip_set_five_reset_six",
+      "why": "抓料阀 5 次置位、6 次复位（导出核对已确认）",
+      "type": "count_exact",
+      "checks": [
+        {"pattern": "S_Coil\\(\\s*\"抓料阀\"\\s*\\)", "value": 5},
+        {"pattern": "R_Coil\\(\\s*\"抓料阀\"\\s*\\)", "value": 6}
+      ]
+    },
+    {
+      "id": "step_increment_and_reset_positioning",
+      "why": "换步由 Inc 完成，同时复位绝对定位位，避免走两步停住",
+      "type": "all_present",
+      "patterns": ["Inc\\(\\s*\"步骤\"\\s*\\)", "R_Coil\\(\\s*\"绝对定位\"\\s*\\)"]
+    },
+    {
+      "id": "cycle_reset",
+      "why": "步骤到 12 归零并重新置回原就绪，形成循环",
+      "type": "count_min",
+      "pattern": "in2\\s*:=\\s*12",
+      "value": 1
+    },
+    {
+      "id": "all_lad_no_scl_call_semicolon",
+      "why": "用户要求全部步序用 LAD；块调用以 LAD 调用框呈现，不应出现 SCL 式 ); 结尾",
+      "type": "absent",
+      "pattern": "^\\s*\\\"[^\"]+\\\"\\(.*\\);\\s*$"
+    },
+    {
+      "id": "utf8_bom",
+      "why": "S7DCL 源码必须 UTF-8 with BOM，否则中文块名乱码",
+      "type": "bom"
+    }
+  ]
+}

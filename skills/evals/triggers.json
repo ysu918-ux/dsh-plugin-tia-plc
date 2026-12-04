@@ -1,0 +1,65 @@
+{
+  "note": "触发用例：判断 description 是否能把技能在正确的时候唤起、不在无关场合乱唤起。SKILL 名 tia-plc。",
+  "cases": [
+    {
+      "prompt": "帮我用 S7-1200 写个大小球分拣的程序",
+      "should_trigger": true,
+      "why": "典型 PLC 编程作业"
+    },
+    {
+      "prompt": "这个 FB 编译报错，帮我看看 TIA 里怎么回事",
+      "should_trigger": true,
+      "why": "TIA/PLC 排错"
+    },
+    {
+      "prompt": "梯形图里这个常开触点为什么一直不通",
+      "should_trigger": true,
+      "why": "LAD 语义"
+    },
+    {
+      "prompt": "帮我把这个工程下载到 PLCSIM 里跑一遍",
+      "should_trigger": true,
+      "why": "PLCSIM/Openness 自动化"
+    },
+    {
+      "prompt": "查一下 TIA 帮助里 PROFINET 设备名怎么分配",
+      "should_trigger": true,
+      "why": "本地帮助检索能力"
+    },
+    {
+      "prompt": "我用博途做的这个轴回原点不动，为什么",
+      "should_trigger": true,
+      "why": "TIA 运动控制排错（博途=拼音叫法）"
+    },
+    {
+      "prompt": "把这份 Excel 的销售数据做成图表",
+      "should_trigger": false,
+      "why": "与本技能无关"
+    },
+    {
+      "prompt": "帮我写个 Python 脚本批量重命名文件",
+      "should_trigger": false,
+      "why": "纯编程，无 PLC"
+    },
+    {
+      "prompt": "三菱 GX Works3 的定位指令怎么写",
+      "should_trigger": false,
+      "why": "别的品牌 PLC，本技能是西门子 TIA"
+    },
+    {
+      "prompt": "我的电脑 C 盘满了怎么清理",
+      "should_trigger": false,
+      "why": "系统维护，无关"
+    },
+    {
+      "prompt": "西门子触摸屏 HMI 画面怎么批量生成",
+      "should_trigger": true,
+      "why": "HMI 也在 TIA 范围内（但优先级低）"
+    },
+    {
+      "prompt": "WinCC 里这个变量为什么显示不出来",
+      "should_trigger": true,
+      "why": "WinCC/TIA 相关"
+    }
+  ]
+}

@@ -1,0 +1,107 @@
+﻿
+FUNCTION_BLOCK "FB_VFDSim"
+{ S7_Optimized_Access := 'TRUE' }
+VERSION : 0.1
+   VAR_INPUT
+      bRun : Bool;
+      bFwd : Bool;
+      rFreqCmd : Real;
+      rFreqMax : Real := 50.0;
+      rAccT : Real := 1.0;
+      rDecT : Real := 1.0;
+      bFreeStop : Bool;
+      bReset : Bool;
+      rLoad : Real := 1.0;
+      iSeg : Int := 0;
+      rSeg1 : Real := 10.0;
+      rSeg2 : Real := 30.0;
+      rSeg3 : Real := 50.0;
+      rDt : Real := 0.01;
+   END_VAR
+   VAR_OUTPUT
+      bReady : Bool;
+      rFreq : Real;
+      rSpeed : Real;
+      rCurrent : Real;
+      iFault : Int;
+      bRunning : Bool;
+      bAtSpeed : Bool;
+   END_VAR
+   VAR
+      rTarget : Real;
+      rRate : Real;
+      rFreqSel : Real;
+   END_VAR
+BEGIN
+   #bReady := TRUE;
+
+   IF #bReset THEN
+      #iFault := 0;
+   END_IF;
+
+   // 多段速：iSeg=1..3 走固定段频率，0 走模拟量 rFreqCmd
+   CASE #iSeg OF
+      1:
+         #rFreqSel := #rSeg1;
+      2:
+         #rFreqSel := #rSeg2;
+      3:
+         #rFreqSel := #rSeg3;
+      ELSE
+         #rFreqSel := #rFreqCmd;
+   END_CASE;
+
+   IF #bFwd THEN
+      #rTarget := #rFreqSel;
+   ELSE
+      #rTarget := -#rFreqSel;
+   END_IF;
+   IF #rTarget > #rFreqMax THEN
+      #rTarget := #rFreqMax;
+   END_IF;
+   IF #rTarget < (-#rFreqMax) THEN
+      #rTarget := -#rFreqMax;
+   END_IF;
+
+   IF #bFreeStop THEN
+      #rFreq := 0.0;
+   ELSIF (NOT #bRun) OR (#iFault <> 0) THEN
+      #rRate := #rFreqMax / #rDecT;
+      IF #rFreq > (#rRate * #rDt) THEN
+         #rFreq := #rFreq - #rRate * #rDt;
+      ELSIF #rFreq < (-#rRate * #rDt) THEN
+         #rFreq := #rFreq + #rRate * #rDt;
+      ELSE
+         #rFreq := 0.0;
+      END_IF;
+   ELSE
+      IF ABS(#rTarget) > ABS(#rFreq) THEN
+         #rRate := #rFreqMax / #rAccT;
+      ELSE
+         #rRate := #rFreqMax / #rDecT;
+      END_IF;
+      IF (#rTarget - #rFreq) > (#rRate * #rDt) THEN
+         #rFreq := #rFreq + #rRate * #rDt;
+      ELSIF (#rFreq - #rTarget) > (#rRate * #rDt) THEN
+         #rFreq := #rFreq - #rRate * #rDt;
+      ELSE
+         #rFreq := #rTarget;
+      END_IF;
+   END_IF;
+
+   #rSpeed := #rFreq * 30.0 * (1.0 - 0.03 * #rLoad);
+   #rCurrent := 0.2 + 0.8 * ABS(#rFreq) / #rFreqMax * #rLoad;
+
+   IF #rCurrent > 1.5 THEN
+      #iFault := 1;
+   END_IF;
+   IF ABS(#rFreq) > (#rFreqMax * 1.05) THEN
+      #iFault := 2;
+   END_IF;
+   IF #rLoad > 1.9 THEN
+      #iFault := 3;
+   END_IF;
+
+   #bRunning := ABS(#rFreq) > 0.5;
+   #bAtSpeed := ABS(#rTarget - #rFreq) < 0.5;
+END_FUNCTION_BLOCK

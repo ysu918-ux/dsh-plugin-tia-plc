@@ -1,0 +1,31 @@
+{
+  "name": "dsh-plugin-tia-plc",
+  "version": "1.2.3",
+  "private": false,
+  "type": "module",
+  "description": "Siemens TIA Portal PLC development and debugging skill for DeepSeek Harness: SCL/LAD, motion control, Openness/MCP automation, PLCSIM download and diagnostics.",
+  "keywords": ["tia-portal", "plc", "siemens", "lad", "scl", "openness", "plcsim"],
+  "license": "MIT",
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    }
+  },
+  "exports": {
+    ".": "./index.js",
+    "./package.json": "./package.json",
+    "./locale/*.json": "./locale/*.json",
+    "./icon": "./icon.svg"
+  },
+  "files": [
+    "index.js",
+    "cordis.patch.yml",
+    "locale/*.json",
+    "skills",
+    "icon.svg",
+    "README.md"
+  ],
+  "engines": {
+    "dsh": ">=0.2.0"
+  }
+}

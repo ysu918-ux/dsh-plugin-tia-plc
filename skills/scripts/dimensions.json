@@ -1,0 +1,493 @@
+[
+  {
+    "id": "doc.search",
+    "desc": "检索 CLI",
+    "area": "docsearch",
+    "priority": 1,
+    "check": {
+      "kind": "file",
+      "path": "scripts/search.py"
+    }
+  },
+  {
+    "id": "lad.render",
+    "desc": "梯形图出图（SVG+PNG）",
+    "area": "lad",
+    "priority": 1,
+    "check": {
+      "kind": "file",
+      "path": "scripts/lad_render.py"
+    }
+  },
+  {
+    "id": "lad.lint",
+    "desc": "梯形图结构自检",
+    "area": "lad",
+    "priority": 1,
+    "check": {
+      "kind": "file",
+      "path": "scripts/lad_lint.py"
+    }
+  },
+  {
+    "id": "lad.branch",
+    "desc": "OR/AND 汇合条与并联支路版面（主链居中、分支上叠）",
+    "area": "lad",
+    "priority": 3,
+    "check": {
+      "kind": "grep",
+      "path": "scripts/lad_render.py",
+      "pattern": "\"O\", \"A\"",
+      "min": 2
+    }
+  },
+  {
+    "id": "net.snapshot",
+    "desc": "网卡快照/还原（仿真前后必用）",
+    "area": "net",
+    "priority": 1,
+    "check": {
+      "kind": "file",
+      "path": "scripts/ip_snapshot.py"
+    }
+  },
+  {
+    "id": "net.dump",
+    "desc": "网卡信息采集脚本",
+    "area": "net",
+    "priority": 2,
+    "check": {
+      "kind": "file",
+      "path": "scripts/ip_dump.ps1"
+    }
+  },
+  {
+    "id": "sim.servo",
+    "desc": "伺服轴模型",
+    "area": "sim",
+    "priority": 1,
+    "check": {
+      "kind": "file",
+      "path": "<SKILL_DIR>/motion_sim/FB_ServoSim.scl"
+    }
+  },
+  {
+    "id": "sim.plant",
+    "desc": "机械负载模型（含 bReset）",
+    "area": "sim",
+    "priority": 1,
+    "check": {
+      "kind": "file_contains",
+      "path": "<SKILL_DIR>/motion_sim/FB_PlantSim.scl",
+      "text": "bReset"
+    }
+  },
+  {
+    "id": "sim.encoder",
+    "desc": "编码器模型",
+    "area": "sim",
+    "priority": 1,
+    "check": {
+      "kind": "file",
+      "path": "<SKILL_DIR>/motion_sim/FB_EncoderSim.scl"
+    }
+  },
+  {
+    "id": "sim.vfd",
+    "desc": "变频器模型（含多段速）",
+    "area": "sim",
+    "priority": 1,
+    "check": {
+      "kind": "file_contains",
+      "path": "<SKILL_DIR>/motion_sim/FB_VFDSim.scl",
+      "text": "iSeg"
+    }
+  },
+  {
+    "id": "sim.stepper",
+    "desc": "步进模型（含回零）",
+    "area": "sim",
+    "priority": 1,
+    "check": {
+      "kind": "file_contains",
+      "path": "<SKILL_DIR>/motion_sim/FB_StepperSim.scl",
+      "text": "bHomeCmd"
+    }
+  },
+  {
+    "id": "sim.axis",
+    "desc": "两轴直线插补",
+    "area": "sim",
+    "priority": 1,
+    "check": {
+      "kind": "file",
+      "path": "<SKILL_DIR>/motion_sim/FB_AxisGroupSim.scl"
+    }
+  },
+  {
+    "id": "skill.s17",
+    "desc": "技能 §17 TIA 帮助检索",
+    "area": "skill",
+    "priority": 2,
+    "check": {
+      "kind": "file_contains",
+      "path": "<SKILL_DIR>/references/tools-local.md",
+      "text": "## 17."
+    }
+  },
+  {
+    "id": "skill.s19",
+    "desc": "技能 §19 设备模型 + 用例回归",
+    "area": "skill",
+    "priority": 2,
+    "check": {
+      "kind": "file_contains",
+      "path": "<SKILL_DIR>/references/sim-bench.md",
+      "text": "## 19."
+    }
+  },
+  {
+    "id": "skill.s20",
+    "desc": "技能 §20 任务看板与缺漏审计",
+    "area": "skill",
+    "priority": 3,
+    "check": {
+      "kind": "file_contains",
+      "path": "<SKILL_DIR>/references/tools-local.md",
+      "text": "## 20."
+    }
+  },
+  {
+    "id": "tool.readme",
+    "desc": "本地工具 README",
+    "area": "doc",
+    "priority": 3,
+    "check": {
+      "kind": "file",
+      "path": "scripts/README.md"
+    }
+  },
+  {
+    "id": "scl.lint",
+    "desc": "SCL 静态检查器（除零/REAL 比较/CASE 缺 ELSE/RUNTIME 缺 MEM 等 8 类）",
+    "area": "tools",
+    "priority": 1,
+    "check": {
+      "kind": "file",
+      "path": "scripts/scl_lint.py"
+    }
+  },
+  {
+    "id": "scl.update",
+    "desc": "SCL 块更新四步法脚本（删块+删源+重导+生成+导出校验）",
+    "area": "tools",
+    "priority": 1,
+    "check": {
+      "kind": "file",
+      "path": "scripts/update_blocks.py"
+    }
+  },
+  {
+    "id": "scl.writepoints",
+    "desc": "变量写点分析（多写点/只读没人写/只写没人读）",
+    "area": "tools",
+    "priority": 1,
+    "check": {
+      "kind": "file",
+      "path": "scripts/write_points.py"
+    }
+  },
+  {
+    "id": "doc.export",
+    "desc": "工程清单导出（块表/变量表/IO 表 → md+csv）",
+    "area": "doc",
+    "priority": 2,
+    "check": {
+      "kind": "file",
+      "path": "scripts/export_report.py"
+    }
+  },
+  {
+    "id": "skill.split",
+    "desc": "技能正文已拆成 SKILL.md + references/（<500 行）",
+    "area": "skill",
+    "priority": 1,
+    "check": {
+      "kind": "file_contains",
+      "path": "<SKILL_DIR>/SKILL.md",
+      "text": "references/"
+    }
+  },
+  {
+    "id": "skill.review",
+    "desc": "有安全/互锁审查清单",
+    "area": "skill",
+    "priority": 1,
+    "check": {
+      "kind": "file",
+      "path": "<SKILL_DIR>/references/review.md"
+    }
+  },
+  {
+    "id": "skill.evals",
+    "desc": "有触发用例（evals/triggers.json）",
+    "area": "skill",
+    "priority": 3,
+    "check": {
+      "kind": "file",
+      "path": "<SKILL_DIR>/evals/triggers.json"
+    },
+    "base": "bridge"
+  },
+  {
+    "id": "scl.hashgate",
+    "desc": "update_blocks.py 有哈希闸（--allow-unchanged）",
+    "area": "scl",
+    "priority": 1,
+    "check": {
+      "kind": "grep",
+      "path": "scripts/update_blocks.py",
+      "pattern": "allow-unchanged",
+      "min": 1
+    }
+  },
+  {
+    "id": "scl.review",
+    "desc": "A/B/C 三级代码审查脚本",
+    "area": "scl",
+    "priority": 1,
+    "check": {
+      "kind": "file",
+      "path": "scripts/review_check.py"
+    }
+  },
+  {
+    "id": "scl.review.selftest",
+    "desc": "审查脚本有负样本（必须能抓出问题）",
+    "area": "scl",
+    "priority": 2,
+    "check": {
+      "kind": "file",
+      "path": "tests/fixtures/review_bad.scl"
+    }
+  },
+  {
+    "id": "skill.evals.run",
+    "desc": "触发用例的离线覆盖粗筛脚本",
+    "area": "skill",
+    "priority": 2,
+    "check": {
+      "kind": "file",
+      "path": "<SKILL_DIR>/evals/run_evals.py"
+    },
+    "base": "bridge"
+  },
+  {
+    "id": "skill.plcsim.split",
+    "desc": "PLCSIM 成功路径与失败史分开（主文件 <6K 字符）",
+    "area": "skill",
+    "priority": 3,
+    "check": {
+      "kind": "file",
+      "path": "<SKILL_DIR>/references/plcsim-failures.md"
+    }
+  },
+  {
+    "id": "tools.selftest",
+    "desc": "一条命令自检全部本地工具（README 有用法）",
+    "area": "tools",
+    "priority": 2,
+    "check": {
+      "kind": "file_contains",
+      "path": "scripts/README.md",
+      "text": "selftest.py"
+    }
+  },
+  {
+    "id": "tools.lad.fold",
+    "desc": "梯形图能折成布尔文本表达式（不靠图读逻辑）",
+    "area": "tools",
+    "priority": 2,
+    "check": {
+      "kind": "file_contains",
+      "path": "scripts/README.md",
+      "text": "lad_fold.py"
+    }
+  },
+  {
+    "id": "scl.hashgate.read",
+    "desc": "刷块前会拦“项目被外部改过”（读侧哈希闸）",
+    "area": "scl",
+    "priority": 2,
+    "check": {
+      "kind": "file_contains",
+      "path": "scripts/update_blocks.py",
+      "text": "--no-hash-check"
+    }
+  },
+  {
+    "id": "tools.vci",
+    "desc": "能用 VCI 把工程导成每块一个文本文件",
+    "area": "tools",
+    "priority": 2,
+    "check": {
+      "kind": "file",
+      "path": "scripts/vci_export.py"
+    }
+  },
+  {
+    "id": "tools.bc",
+    "desc": "面包屑崩溃定位工具存在且可演示",
+    "area": "openness",
+    "priority": 1,
+    "check": {
+      "kind": "file_contains",
+      "path": "scripts/bc.py",
+      "text": "def find_site"
+    }
+  },
+  {
+    "id": "scl.fastpath",
+    "desc": "update_blocks 指纹快速通道（fp+src 全等则整文件跳过）",
+    "area": "scl",
+    "priority": 2,
+    "check": {
+      "kind": "file_contains",
+      "path": "scripts/update_blocks.py",
+      "text": "快速通道"
+    }
+  },
+  {
+    "id": "scl.pathlock",
+    "desc": "update_blocks 路径锁 + 编译次数上限",
+    "area": "scl",
+    "priority": 2,
+    "check": {
+      "kind": "file_contains",
+      "path": "scripts/update_blocks.py",
+      "text": "def path_lock"
+    }
+  },
+  {
+    "id": "tools.roundtrip",
+    "desc": "导回工程副本再编译验证（verify_roundtrip.py）",
+    "area": "tools",
+    "priority": 2,
+    "check": {
+      "kind": "file",
+      "path": "scripts/verify_roundtrip.py"
+    }
+  },
+  {
+    "id": "tools.vci.tags",
+    "desc": "VCI 导出含变量表（TagTable_*.xml）",
+    "area": "tools",
+    "priority": 2,
+    "check": {
+      "kind": "file_contains",
+      "path": "scripts/vci_export.py",
+      "text": "TagTable_"
+    }
+  },
+  {
+    "id": "tools.vci.zap",
+    "desc": "每版本归档 .zap（vci_export --zap）",
+    "area": "tools",
+    "priority": 2,
+    "check": {
+      "kind": "file_contains",
+      "path": "scripts/vci_export.py",
+      "text": "ProjectArchivationMode"
+    }
+  },
+  {
+    "id": "tools.watchdog",
+    "desc": "Openness 调用看门狗（超时硬退出 9）",
+    "area": "tools",
+    "priority": 1,
+    "check": {
+      "kind": "grep",
+      "path": "scripts/bc.py",
+      "pattern": "WATCHDOG",
+      "min": 1
+    }
+  },
+  {
+    "id": "tools.rebuild",
+    "desc": "声明式 spec 一条命令重建工程",
+    "area": "tools",
+    "priority": 2,
+    "check": {
+      "kind": "file",
+      "path": "scripts/rebuild.py"
+    }
+  },
+  {
+    "id": "tools.export.budget",
+    "desc": "清单表超预算整表省略（--budget）",
+    "area": "tools",
+    "priority": 3,
+    "check": {
+      "kind": "grep",
+      "path": "scripts/export_report.py",
+      "pattern": "md_table",
+      "min": 1
+    }
+  },
+  {
+    "id": "tools.hardware",
+    "desc": "硬件组态快照进 git（槽位/型号/订货号）",
+    "area": "tools",
+    "priority": 2,
+    "check": {
+      "kind": "file",
+      "path": "scripts/hardware_snapshot.py"
+    }
+  },
+  {
+    "id": "scl.preflight",
+    "desc": "写前闸：know-how 保护块/UMAC/F 块 命中即拒写（退出码 4）",
+    "area": "scl",
+    "priority": 1,
+    "check": {
+      "kind": "grep",
+      "path": "scripts/update_blocks.py",
+      "pattern": "def preflight",
+      "min": 1
+    }
+  },
+  {
+    "id": "tools.vci.sd",
+    "desc": "VCI 全线 SIMATIC SD 文本（LAD 也可 diff）",
+    "area": "tools",
+    "priority": 2,
+    "check": {
+      "kind": "grep",
+      "path": "scripts/vci_export.py",
+      "pattern": "SimaticSD",
+      "min": 1
+    }
+  },
+  {
+    "id": "lad.toscl",
+    "desc": "LAD 反向生成 SCL（AST + 校验门）",
+    "area": "lad",
+    "priority": 2,
+    "check": {
+      "kind": "file",
+      "path": "scripts/lad_to_scl.py"
+    }
+  },
+  {
+    "id": "tools.units.limit",
+    "desc": "软件单元不支持的事实已写进 README（S7-1500 only）",
+    "area": "doc",
+    "priority": 3,
+    "check": {
+      "kind": "grep",
+      "path": "scripts/README.md",
+      "pattern": "软件单元只支持",
+      "min": 1
+    }
+  }
+]

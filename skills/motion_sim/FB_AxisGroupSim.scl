@@ -1,0 +1,122 @@
+﻿
+FUNCTION_BLOCK "FB_AxisGroupSim"
+{ S7_Optimized_Access := 'TRUE' }
+VERSION : 0.1
+   VAR_INPUT
+      bEnable : Bool;
+      bReset : Bool;
+      rCmdX : Real;
+      rCmdY : Real;
+      rVelMax : Real := 100.0;
+      rAccMax : Real := 500.0;
+      rKp : Real := 5.0;
+   END_VAR
+   VAR_OUTPUT
+      rActX : Real;
+      rActY : Real;
+      rRefX : Real;
+      rRefY : Real;
+      bInPos : Bool;
+      bBusy : Bool;
+      rPathErr : Real;
+      iAlarm : Int;
+   END_VAR
+   VAR
+      Xa : "FB_ServoSim";
+      Xp : "FB_PlantSim";
+      Ya : "FB_ServoSim";
+      Yp : "FB_PlantSim";
+      rDx : Real;
+      rDy : Real;
+      rDist : Real;
+      rUx : Real;
+      rUy : Real;
+      rVel : Real;
+      rVelT : Real;
+      rAccStep : Real;
+      tMem : LReal;
+      rSec : LReal;
+      rDt : Real;
+   END_VAR
+BEGIN
+   // 用实测扫描周期，别写死
+   #rSec := RUNTIME(MEM := #tMem);
+   IF (#rSec < 0.0002) OR (#rSec > 0.05) THEN
+      #rSec := 0.001;
+   END_IF;
+   #rDt := LREAL_TO_REAL(#rSec);
+
+   IF #bReset THEN
+      #rRefX := 0.0;
+      #rRefY := 0.0;
+      #rVel := 0.0;
+   END_IF;
+
+   #rDx := #rCmdX - #rRefX;
+   #rDy := #rCmdY - #rRefY;
+   #rDist := SQRT(#rDx * #rDx + #rDy * #rDy);
+   IF #rDist > 0.001 THEN
+      #rUx := #rDx / #rDist;
+      #rUy := #rDy / #rDist;
+   ELSE
+      #rUx := 0.0;
+      #rUy := 0.0;
+   END_IF;
+
+   #rVelT := 20.0 * #rDist;
+   IF #rVelT > #rVelMax THEN
+      #rVelT := #rVelMax;
+   END_IF;
+   #rAccStep := #rAccMax * #rDt;
+   IF (#rVelT - #rVel) > #rAccStep THEN
+      #rVel := #rVel + #rAccStep;
+   ELSIF (#rVel - #rVelT) > #rAccStep THEN
+      #rVel := #rVel - #rAccStep;
+   ELSE
+      #rVel := #rVelT;
+   END_IF;
+
+   IF #rDist > 0.0005 THEN
+      #rRefX := #rRefX + #rVel * #rUx * #rDt;
+      #rRefY := #rRefY + #rVel * #rUy * #rDt;
+   END_IF;
+
+   #Xa(bEnable := #bEnable,
+       bReset := #bReset,
+       rCmdPos := #rRefX,
+       rVelMax := #rVelMax,
+       rKp := #rKp,
+       rActPos := #Xp.rPos,
+       rDt := #rDt);
+   #Xp(bRun := #bEnable,
+       bReset := #bReset,
+       rCmdVel := #Xa.rVelCmd,
+       rLoad := 1.0,
+       rDt := #rDt,
+       rTau := 0.02,
+       rFric := 0.02);
+
+   #Ya(bEnable := #bEnable,
+       bReset := #bReset,
+       rCmdPos := #rRefY,
+       rVelMax := #rVelMax,
+       rKp := #rKp,
+       rActPos := #Yp.rPos,
+       rDt := #rDt);
+   #Yp(bRun := #bEnable,
+       bReset := #bReset,
+       rCmdVel := #Ya.rVelCmd,
+       rLoad := 1.0,
+       rDt := #rDt,
+       rTau := 0.02,
+       rFric := 0.02);
+
+   #rActX := #Xp.rPos;
+   #rActY := #Yp.rPos;
+   #bInPos := #Xa.bInPos AND #Ya.bInPos;
+   #bBusy := NOT #bInPos;
+   #rPathErr := SQRT((#rCmdX - #rActX) * (#rCmdX - #rActX) + (#rCmdY - #rActY) * (#rCmdY - #rActY));
+   IF (#Xa.iAlarm <> 0) OR (#Ya.iAlarm <> 0) THEN
+      #iAlarm := 1;
+   END_IF;
+END_FUNCTION_BLOCK

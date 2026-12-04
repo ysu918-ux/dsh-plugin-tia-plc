@@ -1,0 +1,34 @@
+﻿
+FUNCTION_BLOCK "FB_PlantSim"
+{ S7_Optimized_Access := 'TRUE' }
+VERSION : 0.1
+   VAR_INPUT
+      bRun : Bool;
+      bReset : Bool := FALSE;
+      rCmdVel : Real;
+      rLoad : Real;
+      rDt : Real;
+      rTau : Real := 0.08;
+      rFric : Real := 0.5;
+   END_VAR
+   VAR_OUTPUT
+      rVel : Real;
+      rPos : Real;
+      rTorque : Real;
+   END_VAR
+BEGIN
+   IF #bReset THEN
+      #rVel := 0.0;
+      #rPos := 0.0;
+   END_IF;
+   IF #bRun THEN
+      #rVel := #rVel + (#rCmdVel - #rVel) * #rDt / #rTau;
+      IF ABS(#rVel) < #rFric THEN
+         #rVel := 0.0;
+      END_IF;
+   ELSE
+      #rVel := 0.0;
+   END_IF;
+   #rPos := #rPos + #rVel * #rDt;
+   #rTorque := ABS(#rCmdVel - #rVel) * #rLoad;
+END_FUNCTION_BLOCK

@@ -1,0 +1,726 @@
+{
+  "version": 1,
+  "seq": 48,
+  "tasks": [
+    {
+      "id": "T001",
+      "title": "TIA 帮助全文索引（zh-CN 739 本 / 14.7 万页）",
+      "area": "docsearch",
+      "status": "done",
+      "priority": 1,
+      "created": "2026-11-16 22:33",
+      "updated": "2026-11-16 22:33",
+      "source": "user",
+      "notes": [
+        "SQLite FTS5，CJK 逐字切分，检索 0.2 s"
+      ],
+      "evidence": [
+        "tools/docsearch"
+      ]
+    },
+    {
+      "id": "T002",
+      "title": "梯形图出图（SVG + PNG，双后端）",
+      "area": "lad",
+      "status": "done",
+      "priority": 1,
+      "created": "2026-11-16 22:33",
+      "updated": "2026-11-16 22:33",
+      "source": "user",
+      "notes": [
+        "38 段块 2 s 出图；默认不出图，要了再出"
+      ],
+      "evidence": [
+        "tools/lad/lad_render.py"
+      ]
+    },
+    {
+      "id": "T003",
+      "title": "梯形图结构自检 lad_lint.py",
+      "area": "lad",
+      "status": "done",
+      "priority": 1,
+      "created": "2026-11-16 22:33",
+      "updated": "2026-11-16 22:33",
+      "source": "user",
+      "notes": [
+        "未接电源轨/死路/双线圈等 11 类；删线实验能抓到"
+      ],
+      "evidence": [
+        "tools/lad/lad_lint.py"
+      ]
+    },
+    {
+      "id": "T004",
+      "title": "网卡快照/还原 ip_snapshot.py",
+      "area": "net",
+      "status": "done",
+      "priority": 1,
+      "created": "2026-11-16 22:33",
+      "updated": "2026-11-16 22:33",
+      "source": "user",
+      "notes": [
+        "save/show/restore；仿真前后自动还原实体 IP"
+      ],
+      "evidence": [
+        "tools/net/ip_snapshot.py"
+      ]
+    },
+    {
+      "id": "T005",
+      "title": "设备模型测试台（伺服/负载/编码器/变频/步进）",
+      "area": "sim",
+      "status": "done",
+      "priority": 1,
+      "created": "2026-11-16 22:33",
+      "updated": "2026-11-16 22:33",
+      "source": "user",
+      "notes": [
+        "RUNTIME 实测 dt；11/11 → 14/14"
+      ],
+      "evidence": [
+        "work/motion_sim"
+      ]
+    },
+    {
+      "id": "T006",
+      "title": "三新工况：多轴插补 / 变频多段速 / 步进回零",
+      "area": "sim",
+      "status": "done",
+      "priority": 1,
+      "created": "2026-11-16 22:33",
+      "updated": "2026-11-16 22:44",
+      "source": "user",
+      "notes": [
+        "TC11 轨迹偏差 0.18 mm；TC12 10→50 Hz；TC13 回零到 0",
+        "[2026-11-16 22:44] TC11 抖动根因=API 读延迟伪不同步；改夹读采样后连跑 4 遍 14/14"
+      ],
+      "evidence": [
+        "work/motion_sim/tools/run_tests.py"
+      ]
+    },
+    {
+      "id": "T007",
+      "title": "经验沉淀进技能 §17/§18/§19",
+      "area": "skill",
+      "status": "done",
+      "priority": 2,
+      "created": "2026-11-16 22:33",
+      "updated": "2026-11-16 22:33",
+      "source": "user",
+      "notes": [
+        "帮助检索、出图与自检、设备模型 + 用例回归"
+      ],
+      "evidence": [
+        "SKILL.md（原机位置：<USER_HOME>/.dsh/skills/tia-plc/SKILL.md）"
+      ]
+    },
+    {
+      "id": "T008",
+      "title": "交付文档：能测与测不到",
+      "area": "doc",
+      "status": "done",
+      "priority": 2,
+      "created": "2026-11-16 22:33",
+      "updated": "2026-11-16 22:33",
+      "source": "user",
+      "notes": [
+        "模型参数、14 条实测、能测/测不到口径"
+      ],
+      "evidence": [
+        "交付/motion_sim/能测与测不到.md"
+      ]
+    },
+    {
+      "id": "T009",
+      "title": "全局规矩规整（仿真启动权、出图默认不出、IP 还原）",
+      "area": "skill",
+      "status": "done",
+      "priority": 2,
+      "created": "2026-11-16 22:33",
+      "updated": "2026-11-16 22:33",
+      "source": "user",
+      "notes": [
+        "AGENTS.md / USER.md / SKILL.md 三处同步"
+      ],
+      "evidence": [
+        "AGENTS.md（原机位置：<USER_HOME>/.dsh/AGENTS.md）"
+      ]
+    },
+    {
+      "id": "T010",
+      "title": "SCL 静态检查器（未初始化/除零/REAL 比较/CASE 缺 ELSE）",
+      "area": "sim",
+      "status": "done",
+      "priority": 1,
+      "created": "2026-11-16 22:33",
+      "updated": "2026-11-17 06:56",
+      "source": "user",
+      "notes": [
+        "编译 0 error 也可能是块根本没执行（DB_Axis.rDt=0 那次）",
+        "[2026-11-17 06:56] scl_lint.py：8 类检查，motion_sim 12 文件 0/4/4，坏样本 6 条全中"
+      ],
+      "evidence": []
+    },
+    {
+      "id": "T011",
+      "title": "变量写点分析：谁写了这个变量、在哪几段",
+      "area": "openness",
+      "status": "done",
+      "priority": 2,
+      "created": "2026-11-16 22:33",
+      "updated": "2026-11-17 07:01",
+      "source": "user",
+      "notes": [
+        "Openness 交叉引用可拿，缺一个“变量名→块/网络/读写”的命令",
+        "[2026-11-17 07:01] write_points.py：分支路径签名判多写点，抓到 rVelPrev 死变量并清掉，回归仍 14/14"
+      ],
+      "evidence": []
+    },
+    {
+      "id": "T012",
+      "title": "G2 vs 经典 1214C 差异对照（编译/出卡/PLCSIM）",
+      "area": "sim",
+      "status": "done",
+      "priority": 2,
+      "created": "2026-11-16 22:33",
+      "updated": "2026-11-17 07:01",
+      "source": "user",
+      "notes": [
+        "UMAC 权限、机密组态密码、复制工程三条路今天各撞一次",
+        "[2026-11-17 07:01] 交付/motion_sim/G2与经典1214C对比.md：四条路实测+未验证清单"
+      ],
+      "evidence": []
+    },
+    {
+      "id": "T013",
+      "title": "核实 PLCSIM 是否支持时间加速（10~100 倍）",
+      "area": "sim",
+      "status": "done",
+      "priority": 3,
+      "created": "2026-11-16 22:33",
+      "updated": "2026-11-17 07:16",
+      "source": "user",
+      "notes": [
+        "不确定 API 有没有；没有就不做，别硬凑",
+        "[2026-11-17 07:16] 实测 IInstance.ScaleFactor：1x 1.561s / 10x 0.158s / 100x 0.021s；10x 下 TC3/TC7 失真，跑完必须设回 1.0"
+      ],
+      "evidence": []
+    },
+    {
+      "id": "T014",
+      "title": "帮助索引扩到 en-US",
+      "area": "docsearch",
+      "status": "done",
+      "priority": 3,
+      "created": "2026-11-16 22:33",
+      "updated": "2026-11-17 06:44",
+      "source": "user",
+      "notes": [
+        "新功能英文文档更全；索引结构与 zh-CN 一样",
+        "[2026-11-17 06:44] en-US 850 本 / 165,408 页 / 165,630 行；search.py --lang en|both 已验证"
+      ],
+      "evidence": []
+    },
+    {
+      "id": "T015",
+      "title": "梯形图 Or/And 分支盒与两支汇合的精确版面",
+      "area": "lad",
+      "status": "done",
+      "priority": 3,
+      "created": "2026-11-16 22:33",
+      "updated": "2026-11-17 06:44",
+      "source": "user",
+      "notes": [
+        "现在只保证可读，拓扑复杂时线会绕",
+        "[2026-11-17 06:44] 主链居中+分支上叠+OR/AND 汇合条；Tgp_Boolean_LAD.xml 与自造 test_nested.xml 均正确"
+      ],
+      "evidence": []
+    },
+    {
+      "id": "T016",
+      "title": "回归台改事件驱动 + 变异测试（证明用例抓得住故障）",
+      "area": "sim",
+      "status": "done",
+      "priority": 3,
+      "created": "2026-11-16 22:33",
+      "updated": "2026-11-17 07:16",
+      "source": "user",
+      "notes": [
+        "现在 sleep 固定等待，换机器就可能抖",
+        "[2026-11-17 07:16] 事件驱动替换 3 处 sleep；mutate.py 三处变异全被抓到，基线复跑 14/14"
+      ],
+      "evidence": []
+    },
+    {
+      "id": "T017",
+      "title": "离线批量文档导出（IO 表/块清单/变量表）",
+      "area": "openness",
+      "status": "done",
+      "priority": 3,
+      "created": "2026-11-16 22:33",
+      "updated": "2026-11-17 07:21",
+      "source": "user",
+      "notes": [
+        "交付时这些现在手写",
+        "[2026-11-17 07:21] export_report.py：一条命令导出块表/变量表/IO 表 → 工程清单.md + 3 个 CSV；实测 SimBench 块 14/变量 25/IO 25"
+      ],
+      "evidence": []
+    },
+    {
+      "id": "T018",
+      "title": "SCL 块更新四步法固化成脚本（删块+删源+重导+生成+导出校验）",
+      "area": "openness",
+      "status": "done",
+      "priority": 2,
+      "created": "2026-11-16 22:44",
+      "updated": "2026-11-17 06:56",
+      "source": "user",
+      "notes": [
+        "现在靠手工按顺序点，漏一步就静默不更新",
+        "[2026-11-17 06:56] update_blocks.py：删块+删源+重导+生成+导出校验一条命令，12 块刷新后 14/14"
+      ],
+      "evidence": []
+    },
+    {
+      "id": "T019",
+      "title": "技能拆分：SKILL.md → references/（压到 244 行）",
+      "area": "skill",
+      "status": "done",
+      "priority": 1,
+      "created": "2026-11-17 18:41",
+      "updated": "2026-11-17 20:03",
+      "source": "m03188",
+      "notes": [
+        "2026-11-17 完成并实测"
+      ],
+      "evidence": []
+    },
+    {
+      "id": "T020",
+      "title": "update_blocks.py 哈希闸（防「success 但块没变」）",
+      "area": "scl",
+      "status": "done",
+      "priority": 1,
+      "created": "2026-11-17 18:41",
+      "updated": "2026-11-17 18:41",
+      "source": "m03188",
+      "notes": [
+        "2026-11-17 完成并实测"
+      ],
+      "evidence": []
+    },
+    {
+      "id": "T021",
+      "title": "references/review.md 安全审查清单（A/B/C 三级）",
+      "area": "skill",
+      "status": "done",
+      "priority": 1,
+      "created": "2026-11-17 18:41",
+      "updated": "2026-11-17 20:03",
+      "source": "m03188",
+      "notes": [
+        "2026-11-17 完成并实测"
+      ],
+      "evidence": []
+    },
+    {
+      "id": "T022",
+      "title": "evals/triggers.json 触发用例 + scl_lint 误报清理",
+      "area": "skill",
+      "status": "done",
+      "priority": 2,
+      "created": "2026-11-17 18:41",
+      "updated": "2026-11-17 18:41",
+      "source": "m03188",
+      "notes": [
+        "2026-11-17 完成并实测"
+      ],
+      "evidence": []
+    },
+    {
+      "id": "T023",
+      "title": "技能体检报告 + description 收敛（118→101 字符）",
+      "area": "skill",
+      "status": "done",
+      "priority": 2,
+      "created": "2026-11-17 18:45",
+      "updated": "2026-11-17 19:58",
+      "source": "m03339",
+      "notes": [
+        "P0/P1/P2 全部落地，audit 39/39 干净"
+      ],
+      "evidence": []
+    },
+    {
+      "id": "T024",
+      "title": "review_check.py：把 A/B/C 审查清单变成可跑脚本（11 条规则）",
+      "area": "scl",
+      "status": "done",
+      "priority": 1,
+      "created": "2026-11-17 18:47",
+      "updated": "2026-11-17 18:47",
+      "source": "m03362",
+      "notes": [
+        "负样本 7 种问题全命中；真代码 A0/B1/C2"
+      ],
+      "evidence": []
+    },
+    {
+      "id": "T025",
+      "title": "evals 触发用例可跑：离线粗筛 12/12 + 子代理盲测 12/12",
+      "area": "skill",
+      "status": "done",
+      "priority": 2,
+      "created": "2026-11-17 18:48",
+      "updated": "2026-11-17 18:48",
+      "source": "m03419",
+      "notes": [
+        "description 顺带修实（118→108）"
+      ],
+      "evidence": []
+    },
+    {
+      "id": "T026",
+      "title": "plcsim-download.md 拆分：成功配方 4.6K + 失败史 5.1K",
+      "area": "skill",
+      "status": "done",
+      "priority": 2,
+      "created": "2026-11-17 18:49",
+      "updated": "2026-11-17 19:43",
+      "source": "m03457",
+      "notes": [
+        "主文件改按“今天怎么干”排列，16.3–16.7 移入 failures",
+        "[2026-11-17 19:43] bc.py 落地：append 面包屑 + 按操作名配对找崩溃点；已接入 update_blocks 三个关键步骤；selftest 13/13"
+      ],
+      "evidence": []
+    },
+    {
+      "id": "T027",
+      "title": "tools/selftest.py：一条命令冒烟全部工具（10 项 / 0.7 s）",
+      "area": "tools",
+      "status": "done",
+      "priority": 2,
+      "created": "2026-11-17 18:50",
+      "updated": "2026-11-17 18:50",
+      "source": "m03484 继续",
+      "notes": [
+        "README 第七节 + SKILL 维护节已挂"
+      ],
+      "evidence": []
+    },
+    {
+      "id": "T028",
+      "title": "GitHub 扫 TIA 生态（10 仓库）+ 出扫描报告",
+      "area": "research",
+      "status": "done",
+      "priority": 2,
+      "created": "2026-11-17 19:02",
+      "updated": "2026-11-17 19:02",
+      "source": "GitHub 扫描 m03521",
+      "notes": [
+        "关键发现：VCI/git、contentHash 事前闸、粗粒度工具、SimaticML→文本"
+      ],
+      "evidence": []
+    },
+    {
+      "id": "T029",
+      "title": "lad_fold.py：梯形图折成布尔表达式（借 simaticml-decoder 三原则）",
+      "area": "tools",
+      "status": "done",
+      "priority": 2,
+      "created": "2026-11-17 19:02",
+      "updated": "2026-11-17 19:02",
+      "source": "GitHub 扫描 m03521",
+      "notes": [
+        "黄金样本 (\"A\" + \"B\") · ¬\"Inhibit\"；38 段 190 条语句"
+      ],
+      "evidence": []
+    },
+    {
+      "id": "T030",
+      "title": "读侧 contentHash（导出即发哈希，写前比对）",
+      "area": "tools",
+      "status": "done",
+      "priority": 2,
+      "created": "2026-11-17 19:02",
+      "updated": "2026-11-17 19:11",
+      "source": "GitHub 扫描 m03521",
+      "notes": [
+        "借 Czarnak，P1",
+        "[2026-11-17 19:11] update_blocks 加读侧哈希闸：--hash-store/--no-hash-check/--force，漂移退出码 3（实测 deadbeef 探针 + --force 复原）"
+      ],
+      "evidence": []
+    },
+    {
+      "id": "T031",
+      "title": "VCI 把 SimBench 映射成文本树，git diff 看每块改动",
+      "area": "tools",
+      "status": "done",
+      "priority": 2,
+      "created": "2026-11-17 19:02",
+      "updated": "2026-11-17 19:25",
+      "source": "GitHub 扫描 m03521",
+      "notes": [
+        "借 bulaofen，P1",
+        "[2026-11-17 19:25] vci_export.py：VCI 导出每块一个文本文件 + git 自动提交；实测 15 块→17 文件，加/删注释各一次 commit 正确"
+      ],
+      "evidence": []
+    },
+    {
+      "id": "T032",
+      "title": "export_report 加值预算（超预算整块省略，不截断）",
+      "area": "tools",
+      "status": "done",
+      "priority": 2,
+      "created": "2026-11-17 19:02",
+      "updated": "2026-11-17 20:20",
+      "source": "GitHub 扫描 m03521",
+      "notes": [
+        "借 Czarnak，P2",
+        "[2026-11-17 20:20] export_report --budget N：超预算整表省略并指到 CSV，不截断；CSV 全量；实测 400→85行、5→21行"
+      ],
+      "evidence": []
+    },
+    {
+      "id": "T033",
+      "title": "声明式 spec + 一条命令重建工程",
+      "area": "tools",
+      "status": "done",
+      "priority": 2,
+      "created": "2026-11-17 19:02",
+      "updated": "2026-11-17 20:12",
+      "source": "GitHub 扫描 m03521",
+      "notes": [
+        "借 bulaofen v2.0，P2",
+        "[2026-11-17 20:12] rebuild.py：spec(template+device+sources[+tagTables/types]) → 复制工程→删块删源→导入→多轮生成→编译→保存 + build.json；实测12源 error=0，12块哈希与原工程逐个相同"
+      ],
+      "evidence": []
+    },
+    {
+      "id": "T034",
+      "title": "VCI 导出纳入变量表与 UDT",
+      "area": "misc",
+      "status": "done",
+      "priority": 1,
+      "created": "2026-11-17 19:35",
+      "updated": "2026-11-17 20:03",
+      "source": "对比报告 4.1",
+      "notes": [
+        "plccode.ai 文本形态表：变量表 XML、UDT XML/.udt 都应进 git；现在 vci_export.py 只导块",
+        "[2026-11-17 20:03] vci_export 默认导出变量表/UDT（TagTable_*.xml / Type_*.xml）；坑：ExportObject 目标必须是 ws 根目录本身"
+      ],
+      "evidence": []
+    },
+    {
+      "id": "T035",
+      "title": "每版本归档 .zap（硬件组态无文本形态）",
+      "area": "misc",
+      "status": "done",
+      "priority": 1,
+      "created": "2026-11-17 19:35",
+      "updated": "2026-11-17 20:06",
+      "source": "对比报告 4.2",
+      "notes": [
+        "VCI 管不到硬件组态；发布版本另存 .zap，vci_export.py 加 --zap",
+        "[2026-11-17 20:06] vci_export --zap：Archive(DirectoryInfo,name,Compressed)，先 Save() 否则失败；文件名不带扩展名要手动改 .zap；实测 0.9MB/154 条目"
+      ],
+      "evidence": []
+    },
+    {
+      "id": "T036",
+      "title": "导出物导回工程副本再编译验证",
+      "area": "misc",
+      "status": "done",
+      "priority": 1,
+      "created": "2026-11-17 19:35",
+      "updated": "2026-11-17 20:03",
+      "source": "对比报告 4.3",
+      "notes": [
+        "vci_export.py --verify：复制工程→导入导出物→编译→比对警告数",
+        "[2026-11-17 20:03] verify_roundtrip.py：复制工程→灌文本源→编译 0 error→删副本；SimBench 实测 12/12 导入、0 error、30s"
+      ],
+      "evidence": []
+    },
+    {
+      "id": "T037",
+      "title": "Openness 首次连接确认提示卡住无人值守",
+      "area": "openness",
+      "status": "done",
+      "priority": 2,
+      "created": "2026-11-17 19:35",
+      "updated": "2026-11-17 20:09",
+      "source": "对比报告 4.5",
+      "notes": [
+        "plccode.ai 的坑；给 update_blocks/vci_export 加 --unattended 或文档写清",
+        "[2026-11-17 20:09] bc.py Watchdog：调用超时写 WATCHDOG 并 os._exit(9)；update_blocks/vci_export 默认 --timeout 300；无人值守只用 WithoutUserInterface 自建实例"
+      ],
+      "evidence": []
+    },
+    {
+      "id": "T038",
+      "title": "update_blocks 加路径锁与编译循环上限",
+      "area": "misc",
+      "status": "done",
+      "priority": 2,
+      "created": "2026-11-17 19:35",
+      "updated": "2026-11-17 19:59",
+      "source": "对比报告 4.6",
+      "notes": [
+        "--max-compile N 默认 5；工程路径必须在本仓库内",
+        "[2026-11-17 19:59] 路径锁(默认只动仓库内)+--allow-outside+--max-compile 5；实测越界 rc=1"
+      ],
+      "evidence": []
+    },
+    {
+      "id": "T039",
+      "title": "支持 software unit 下的外部源",
+      "area": "openness",
+      "status": "done",
+      "priority": 3,
+      "created": "2026-11-17 19:35",
+      "updated": "2026-11-24 08:30",
+      "source": "对比报告 4.4",
+      "notes": [
+        "官方文档：外部源可挂 software unit；现有工程没有 unit，暂缓",
+        "2026-11-24 实现：find_block/find_source/preflight 遍历 PLC 根 + 各软件单元；新增 --unit（含 auto）；rebuild spec 支持 unit；--undo 导回原组；--self-test 增加假对象单元用例。真机验证待 S7-1500 工程。"
+      ],
+      "evidence": []
+    },
+    {
+      "id": "T040",
+      "title": "update_blocks 用 FingerprintProvider 做前置快筛",
+      "area": "misc",
+      "status": "done",
+      "priority": 1,
+      "created": "2026-11-17 19:41",
+      "updated": "2026-11-17 19:53",
+      "source": "openness-hardening 22.3",
+      "notes": [
+        "官方技能 change-detection：CodeFingerprint/InterfaceFingerprint 比导出文本算 sha256 便宜，还能区分只改注释",
+        "[2026-11-17 19:53] 指纹快速通道：FingerprintProvider 先筛，12 文件全跳过 36.7→22.7s；fp 必须编译后取"
+      ],
+      "evidence": []
+    },
+    {
+      "id": "T041",
+      "title": "Openness 面包屑日志协议落成小工具",
+      "area": "misc",
+      "status": "done",
+      "priority": 2,
+      "created": "2026-11-17 19:41",
+      "updated": "2026-11-17T19:44:24",
+      "source": "openness-hardening 22.1",
+      "notes": [
+        "append 模式、运行前清空、每调用前后各一条；官方 crash-diagnosis 的核心手法，我们曾被 CreateFromFile 静默失败坑了一小时",
+        "2026-11-17 bc.py 落地：append 面包屑 + 按操作名配对找崩溃点；已接入 update_blocks.py 三个关键步骤；selftest 13/13；README 第十一节"
+      ],
+      "evidence": []
+    },
+    {
+      "id": "T042",
+      "title": "把 MTA/Dispose 炸弹写进代码评审清单",
+      "area": "openness",
+      "status": "done",
+      "priority": 3,
+      "created": "2026-11-17 19:41",
+      "updated": "2026-11-17 19:53",
+      "source": "openness-hardening 22.2",
+      "notes": [
+        "后台线程必须 MTA；不得 dispose GetProcesses() 句柄；IsBuiltIn 属性跳过",
+        "[2026-11-17 19:53] MTA/Dispose/IsBuiltIn 三颗雷写进 references/review.md，并指到 bc.py 排查"
+      ],
+      "evidence": []
+    },
+    {
+      "id": "T043",
+      "title": "硬件组态并入 VCI/git（AML 往返 + 硬件 diff）",
+      "area": "openness",
+      "status": "done",
+      "priority": 1,
+      "created": "2026-11-17 21:04",
+      "updated": "2026-11-17 21:18",
+      "source": "user",
+      "notes": [
+        "ExportHardware 落 Hardware/<device>.aml，ImportHardware 多轮重试；硬件是唯一在版本控制外的资产",
+        "[2026-11-17 21:18] V21 无 AML API（方法表 0 命中），改读设备树属性快照：hw/hardware.md+json，SimBench 26 节点；PN 名/IP 取不到，靠 .zap"
+      ],
+      "evidence": []
+    },
+    {
+      "id": "T044",
+      "title": "写前阻断 preflight（UMAC 受保护工程 / know-how 块 / F 块）",
+      "area": "openness",
+      "status": "done",
+      "priority": 1,
+      "created": "2026-11-17 21:04",
+      "updated": "2026-11-17 21:18",
+      "source": "user",
+      "notes": [
+        "命中就停，不进导入编译；参考官方 security 技能与 Tia-Portal-CLI 的 --allow-physical",
+        "[2026-11-17 21:18] 写前闸：know-how/UMAC/F 块命中返回 4；--allow-protected 放行；--self-test 0/4/0"
+      ],
+      "evidence": []
+    },
+    {
+      "id": "T045",
+      "title": "测试台输出 JUnit XML + 三态退出码",
+      "area": "sim",
+      "status": "done",
+      "priority": 2,
+      "created": "2026-11-17 21:04",
+      "updated": "2026-11-17 21:18",
+      "source": "user",
+      "notes": [
+        "用例失败 / 环境失败分开；参考 Lorenz-Software/PLCSIM.UnitTest",
+        "[2026-11-17 21:18] junit_out.write_junit + run_tests 三态退出码 0/1/2；msim 未起，整轮复跑待用户起实例"
+      ],
+      "evidence": []
+    },
+    {
+      "id": "T046",
+      "title": "SIMATIC SD 导入导出通道（V21 source-only 文本格式）",
+      "area": "misc",
+      "status": "done",
+      "priority": 2,
+      "created": "2026-11-17 21:04",
+      "updated": "2026-11-17 21:19",
+      "source": "user",
+      "notes": [
+        "V21 起 LAD/Safety 也能 SD；与 scl_lint/LAD lint 同源，可进 git diff",
+        "[2026-11-17 21:19] vci_export --sd：14/14 块 SD 文本（LAD 也能 diff），不支持则退出码 5；仓库 19 文件 14 .s7dcl + 1 .s7res"
+      ],
+      "evidence": []
+    },
+    {
+      "id": "T047",
+      "title": "Safety / F 签名只读可见性（SafetySignatureProvider）",
+      "area": "openness",
+      "status": "done",
+      "priority": 3,
+      "created": "2026-11-17 21:04",
+      "updated": "2026-11-17 21:21",
+      "source": "user",
+      "notes": [
+        "一次 provider 调用把 F 项目纳入看板审计",
+        "[2026-11-17 21:21] export_report 块表加 F 签名列（SafetySignatureProvider）；空签名=合法状态；工程无 F 块时按事实写"
+      ],
+      "evidence": []
+    },
+    {
+      "id": "T048",
+      "title": "LAD 反向生成（IR + 校验门，不直拼 FlgNet）",
+      "area": "lad",
+      "status": "done",
+      "priority": 3,
+      "created": "2026-11-17 21:04",
+      "updated": "2026-11-17 21:21",
+      "source": "user",
+      "notes": [
+        "参考 laddoc（validate 不过不出 XML、UId 稳定）与 pxp2006 的元素可信度表",
+        "[2026-11-17 21:21] lad_to_scl.py：AST→SCL、--check 退出码 6、实测 OR 样本与 38 段大块；selftest 16/16"
+      ],
+      "evidence": []
+    }
+  ]
+}

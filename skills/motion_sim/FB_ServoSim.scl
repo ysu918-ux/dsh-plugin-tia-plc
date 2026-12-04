@@ -1,0 +1,106 @@
+﻿
+FUNCTION_BLOCK "FB_ServoSim"
+{ S7_Optimized_Access := 'TRUE' }
+VERSION : 0.1
+   VAR_INPUT
+      bEnable : Bool;
+      bReset : Bool;
+      rCmdPos : Real;
+      rVelMax : Real := 100.0;
+      rAccMax : Real := 500.0;
+      rKp : Real := 5.0;
+      rInPosWin : Real := 0.05;
+      rFErrMax : Real := 10.0;
+      rFErrDelay : Real := 0.3;
+      rSoftMin : Real := -500.0;
+      rSoftMax : Real := 500.0;
+      rActPos : Real;
+      rDt : Real := 0.01;
+   END_VAR
+   VAR_OUTPUT
+      bReady : Bool;
+      bBusy : Bool;
+      bInPos : Bool;
+      rVelCmd : Real;
+      rFErr : Real;
+      iAlarm : Int;
+   END_VAR
+   VAR
+      tEnable : Real;
+      tReset : Real;
+      tFErr : Real;
+      rTrajPos : Real;
+      rTrajVel : Real;
+      rTrajVelT : Real;
+      rAccStep : Real;
+   END_VAR
+BEGIN
+   IF #bEnable THEN
+      #tEnable := #tEnable + #rDt;
+   ELSE
+      #tEnable := 0.0;
+   END_IF;
+   #bReady := #bEnable AND (#tEnable >= 0.1);
+
+   IF #bReset AND NOT #bEnable THEN
+      #tReset := #tReset + #rDt;
+      IF #tReset >= 0.2 THEN
+         #iAlarm := 0;
+      END_IF;
+   ELSE
+      #tReset := 0.0;
+   END_IF;
+
+   IF #bReady AND (#iAlarm = 0) THEN
+      // 参考轨迹：限速 + 限加速度，模拟驱动器的位置指令发生器
+      #rTrajVelT := 20.0 * (#rCmdPos - #rTrajPos);
+      IF #rTrajVelT > #rVelMax THEN
+         #rTrajVelT := #rVelMax;
+      END_IF;
+      IF #rTrajVelT < (-#rVelMax) THEN
+         #rTrajVelT := -#rVelMax;
+      END_IF;
+      #rAccStep := #rAccMax * #rDt;
+      IF (#rTrajVelT - #rTrajVel) > #rAccStep THEN
+         #rTrajVel := #rTrajVel + #rAccStep;
+      ELSIF (#rTrajVel - #rTrajVelT) > #rAccStep THEN
+         #rTrajVel := #rTrajVel - #rAccStep;
+      ELSE
+         #rTrajVel := #rTrajVelT;
+      END_IF;
+
+      #rTrajPos := #rTrajPos + #rTrajVel * #rDt;
+
+      // 位置环：速度前馈 + 位置误差修正
+      #rFErr := #rTrajPos - #rActPos;
+      #rVelCmd := #rTrajVel + #rKp * #rFErr;
+      IF #rVelCmd > #rVelMax THEN
+         #rVelCmd := #rVelMax;
+      END_IF;
+      IF #rVelCmd < (-#rVelMax) THEN
+         #rVelCmd := -#rVelMax;
+      END_IF;
+      IF ((#rActPos > #rSoftMax) AND (#rTrajVel >= 0.0)) OR ((#rActPos < #rSoftMin) AND (#rTrajVel <= 0.0)) THEN
+         #iAlarm := 2;
+      END_IF;
+
+      IF ABS(#rFErr) > #rFErrMax THEN
+         #tFErr := #tFErr + #rDt;
+         IF #tFErr >= #rFErrDelay THEN
+            #iAlarm := 1;
+         END_IF;
+      ELSE
+         #tFErr := 0.0;
+      END_IF;
+
+      #bInPos := (ABS(#rCmdPos - #rActPos) <= #rInPosWin) AND (ABS(#rVelCmd) < 0.5);
+      #bBusy := NOT #bInPos;
+   ELSE
+      #rVelCmd := 0.0;
+      #bInPos := FALSE;
+      #bBusy := FALSE;
+      #rTrajPos := #rActPos;
+      #rTrajVel := 0.0;
+      #tFErr := 0.0;
+   END_IF;
+END_FUNCTION_BLOCK

@@ -1,0 +1,6 @@
+{
+  "meta": {
+    "title": "TIA PLC skill",
+    "description": "Adds the tia-plc skill to DeepSeek Harness: Siemens TIA Portal PLC development and debugging — SCL/LAD programming, motion control, Openness/MCP automation, PLCSIM download and diagnostics. Windows + TIA Portal V20/V21 only; the skill is mounted globally once installed."
+  }
+}
