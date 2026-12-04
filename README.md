@@ -2,6 +2,10 @@
 
 西门子 TIA Portal（博途）PLC 开发调试技能，作为 DSH bundle 安装后把 `tia-plc` 技能挂进 DeepSeek Harness 的技能注册表。
 
+## 收录声明
+
+本项目授权 [DSH Plugin](https://dsh-plugin.org/) 收录本仓库，并在该站展示插件信息。
+
 ## 安装
 
 ```bash
